@@ -1,13 +1,13 @@
 :root {
   --ink: #142427;
   --muted: #607175;
-  --paper: #fbfbf7;
+  --paper: #f7fbf8;
   --white: #ffffff;
-  --teal: #057d86;
-  --deep-teal: #034d57;
-  --mint: #d8f0e8;
-  --coral: #e98268;
-  --gold: #d8a84f;
+  --charcoal: #122629;
+  --coffee: #057d86;
+  --copper: #e98268;
+  --olive: #75a895;
+  --cream: #f0fbf6;
   --line: rgba(20, 36, 39, 0.14);
   --shadow: 0 24px 70px rgba(12, 48, 54, 0.18);
 }
@@ -23,7 +23,10 @@ html {
 body {
   margin: 0;
   color: var(--ink);
-  background: var(--paper);
+  background:
+    radial-gradient(circle at 10% 4%, rgba(5, 125, 134, 0.12), transparent 32%),
+    radial-gradient(circle at 90% 10%, rgba(233, 130, 104, 0.12), transparent 30%),
+    var(--paper);
   font-family: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   line-height: 1.6;
 }
@@ -50,14 +53,14 @@ select {
   padding: 12px 14px;
   color: var(--white);
   border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(6, 31, 35, 0.34);
+  background: rgba(6, 31, 35, 0.36);
   backdrop-filter: blur(18px);
   transition: background 180ms ease, color 180ms ease, box-shadow 180ms ease;
 }
 
 .site-header.is-scrolled {
   color: var(--ink);
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.93);
   box-shadow: 0 18px 48px rgba(8, 41, 46, 0.12);
 }
 
@@ -65,7 +68,7 @@ select {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  min-width: 180px;
+  min-width: 205px;
 }
 
 .brand-mark {
@@ -74,7 +77,7 @@ select {
   height: 42px;
   place-items: center;
   color: var(--white);
-  background: var(--teal);
+  background: var(--copper);
   border-radius: 8px;
   font-weight: 800;
 }
@@ -95,11 +98,11 @@ select {
   align-items: center;
   gap: 26px;
   font-size: 0.94rem;
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .nav-links a {
-  opacity: 0.86;
+  opacity: 0.88;
 }
 
 .nav-links a:hover {
@@ -109,7 +112,8 @@ select {
 .header-cta,
 .primary-button,
 .secondary-button,
-.appointment-form button {
+.appointment-form button,
+.whatsapp-float {
   display: inline-flex;
   min-height: 46px;
   align-items: center;
@@ -118,15 +122,21 @@ select {
   font-weight: 800;
 }
 
+.header-cta,
+.primary-button,
+.appointment-form button,
+.whatsapp-float {
+  color: var(--white);
+  background: var(--copper);
+}
+
 .header-cta {
   padding: 0 18px;
-  color: var(--white);
-  background: var(--coral);
 }
 
 .hero {
   position: relative;
-  min-height: 94vh;
+  min-height: 96vh;
   display: grid;
   align-items: end;
   padding: 160px clamp(20px, 5vw, 72px) 44px;
@@ -141,25 +151,27 @@ select {
   height: 100%;
   object-fit: cover;
   object-position: center;
+  filter: saturate(1.02) contrast(1.02) brightness(1.02);
+  transform: scale(1.01);
 }
 
 .hero-overlay {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(2, 28, 31, 0.86), rgba(5, 49, 52, 0.55) 42%, rgba(5, 42, 45, 0.12) 72%),
-    linear-gradient(0deg, rgba(2, 26, 29, 0.72), rgba(2, 26, 29, 0.05) 38%);
+    linear-gradient(90deg, rgba(2, 28, 31, 0.86), rgba(5, 73, 78, 0.62) 43%, rgba(9, 88, 93, 0.08) 74%),
+    linear-gradient(0deg, rgba(2, 26, 29, 0.68), rgba(2, 26, 29, 0.02) 42%);
 }
 
 .hero-content {
   position: relative;
   z-index: 1;
-  max-width: 760px;
+  max-width: 660px;
 }
 
 .eyebrow {
   margin: 0 0 12px;
-  color: var(--coral);
+  color: #ffb68c;
   font-size: 0.77rem;
   font-weight: 800;
   letter-spacing: 0.12em;
@@ -175,15 +187,33 @@ select {
 }
 
 .hero h1 {
-  max-width: 720px;
-  font-size: clamp(4.25rem, 10vw, 8.6rem);
+  max-width: 640px;
+  font-size: clamp(3.8rem, 7.7vw, 6.8rem);
 }
 
 .hero-copy {
-  max-width: 650px;
+  max-width: 660px;
   margin: 24px 0 0;
   color: rgba(255, 255, 255, 0.9);
-  font-size: clamp(1rem, 2vw, 1.25rem);
+  font-size: clamp(1rem, 2vw, 1.22rem);
+}
+
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.hero-badges span {
+  padding: 9px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  font-size: 0.82rem;
+  font-weight: 800;
 }
 
 .hero-actions {
@@ -196,11 +226,15 @@ select {
 .primary-button,
 .secondary-button {
   padding: 0 22px;
+  transition: transform 160ms ease, box-shadow 160ms ease;
 }
 
-.primary-button {
-  color: var(--white);
-  background: var(--teal);
+.primary-button:hover,
+.secondary-button:hover,
+.header-cta:hover,
+.appointment-form button:hover,
+.whatsapp-float:hover {
+  transform: translateY(-2px);
 }
 
 .secondary-button {
@@ -215,17 +249,62 @@ select {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1px;
-  width: min(650px, 100%);
+  width: min(720px, 100%);
   margin-top: 72px;
   overflow: hidden;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.2);
   backdrop-filter: blur(18px);
+  box-shadow: 0 24px 70px rgba(2, 26, 29, 0.18);
 }
 
 .hero-panel div {
   padding: 20px;
   background: rgba(5, 35, 40, 0.58);
+}
+
+.hero-doctor-card {
+  position: absolute;
+  right: clamp(20px, 5vw, 72px);
+  bottom: 218px;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 94px 1fr;
+  gap: 14px;
+  align-items: center;
+  width: min(360px, calc(100% - 40px));
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 8px;
+  color: var(--white);
+  background: rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 24px 70px rgba(2, 26, 29, 0.2);
+}
+
+.hero-doctor-card img {
+  width: 94px;
+  height: 112px;
+  object-fit: cover;
+  object-position: 52% 45%;
+  border-radius: 7px;
+}
+
+.hero-doctor-card strong,
+.hero-doctor-card span {
+  display: block;
+}
+
+.hero-doctor-card strong {
+  font-size: 1.05rem;
+  line-height: 1.15;
+}
+
+.hero-doctor-card span {
+  margin-top: 6px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.86rem;
+  font-weight: 700;
 }
 
 .hero-panel strong {
@@ -254,10 +333,32 @@ select {
   display: grid;
   place-items: center;
   padding: 18px;
-  background: var(--white);
-  color: var(--deep-teal);
+  background: var(--cream);
+  color: var(--coffee);
   font-weight: 800;
   text-align: center;
+}
+
+.trust-strip span:nth-child(even) {
+  background: #ffffff;
+}
+
+.service-intro {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: -18px 0 28px;
+}
+
+.service-intro span {
+  padding: 10px 14px;
+  border-radius: 999px;
+  color: var(--coffee);
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--line);
+  font-size: 0.86rem;
+  font-weight: 800;
 }
 
 .section,
@@ -274,9 +375,10 @@ select {
 }
 
 .section-heading h2,
-.contact-section h2 {
-  max-width: 830px;
-  font-size: clamp(2.45rem, 5.6vw, 5.1rem);
+.contact-section h2,
+.finder-section h2 {
+  max-width: 860px;
+  font-size: clamp(2.35rem, 5.3vw, 5rem);
 }
 
 .section-heading.compact {
@@ -285,153 +387,246 @@ select {
 }
 
 .service-grid,
-.case-grid {
+.plan-grid {
   display: grid;
   gap: 18px;
 }
 
 .service-grid {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .service-card,
-.case-card,
-.quote-block {
+.plan-card,
+.quote-block,
+.experience-stack article {
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--white);
 }
 
 .service-card {
-  min-height: 284px;
+  min-height: 252px;
   padding: 28px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 18px 46px rgba(12, 48, 54, 0.08);
+  transition: transform 180ms ease, box-shadow 180ms ease;
 }
 
-.service-card .icon {
+.service-card:hover,
+.plan-card:hover,
+.quote-block:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 28px 70px rgba(12, 48, 54, 0.13);
+}
+
+.service-card::after {
+  content: "";
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  right: -30px;
+  bottom: -30px;
+  border: 18px solid rgba(199, 117, 68, 0.12);
+  border-radius: 50%;
+}
+
+.featured-service {
+  background:
+    linear-gradient(135deg, rgba(3, 77, 87, 0.98), rgba(5, 125, 134, 0.92)),
+    radial-gradient(circle at 90% 10%, rgba(255, 255, 255, 0.2), transparent 36%);
+  color: var(--white);
+}
+
+.featured-service p {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.service-card .icon,
+.plan-card span {
   display: grid;
-  width: 46px;
-  height: 46px;
+  width: 48px;
+  height: 48px;
   place-items: center;
   border-radius: 8px;
-  color: var(--deep-teal);
-  background: var(--mint);
+  color: var(--white);
+  background: var(--coffee);
   font-weight: 800;
 }
 
+.featured-service .icon {
+  background: var(--copper);
+}
+
 .service-card h3,
-.case-card h3 {
+.plan-card h3 {
   margin: 34px 0 10px;
   font-size: 1.2rem;
 }
 
 .service-card p,
-.case-card p,
-.doctor-copy p,
+.plan-card p,
+.experience-copy p,
 .contact-copy p {
   margin: 0;
   color: var(--muted);
 }
 
-.results-section {
-  background: #edf7f4;
-}
-
-.case-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.case-card {
-  overflow: hidden;
-}
-
-.case-card h3,
-.case-card p {
-  padding-inline: 24px;
-}
-
-.case-card p {
-  padding-bottom: 28px;
-}
-
-.case-visual {
-  min-height: 260px;
-  background-size: cover;
-  background-position: center;
-}
-
-.case-one {
-  background:
-    radial-gradient(circle at 34% 42%, rgba(255, 255, 255, 0.98) 0 11%, transparent 12%),
-    radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.98) 0 11%, transparent 12%),
-    radial-gradient(circle at 66% 42%, rgba(255, 255, 255, 0.98) 0 11%, transparent 12%),
-    linear-gradient(135deg, #0c6c78, #f7d6c9);
-}
-
-.case-two {
-  background:
-    linear-gradient(90deg, rgba(255, 255, 255, 0.9) 18%, transparent 19% 81%, rgba(255, 255, 255, 0.9) 82%),
-    radial-gradient(circle at 50% 44%, #f4ede5 0 18%, #d3b390 19% 22%, transparent 23%),
-    linear-gradient(135deg, #e7f6ef, #087d87);
-}
-
-.case-three {
-  background:
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.36) 0 12px, transparent 12px 34px),
-    linear-gradient(135deg, #12474f, #cdeee3 52%, #e98268);
-}
-
-.doctor-section {
+.experience-section {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: 0.62fr 1.05fr 0.95fr;
   gap: clamp(32px, 6vw, 82px);
   align-items: center;
+  background:
+    linear-gradient(135deg, rgba(247, 251, 248, 0.94), rgba(222, 245, 238, 0.88)),
+    radial-gradient(circle at 20% 20%, rgba(5, 125, 134, 0.18), transparent 34%);
 }
 
-.doctor-copy h2 {
+.doctor-portrait {
+  position: relative;
+  min-height: 520px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  background: var(--charcoal);
+}
+
+.doctor-portrait::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  z-index: 1;
+  border: 1px solid rgba(255, 255, 255, 0.46);
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+.doctor-portrait::after {
+  content: "15+ years of trusted smiles";
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 22px;
+  z-index: 2;
+  padding: 14px 16px;
+  border-radius: 8px;
+  color: var(--white);
+  background: rgba(3, 77, 87, 0.76);
+  backdrop-filter: blur(16px);
+  font-weight: 800;
+}
+
+.doctor-portrait img {
+  width: 100%;
+  height: 100%;
+  min-height: 520px;
+  object-fit: cover;
+  object-position: 52% 45%;
+  filter: saturate(0.95) contrast(1.04);
+}
+
+.experience-copy h2 {
   margin-bottom: 24px;
   font-size: clamp(2.35rem, 5vw, 4.8rem);
 }
 
-.credentials {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 30px;
-}
-
-.credentials span {
-  padding: 10px 14px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  color: var(--deep-teal);
-  background: var(--white);
-  font-weight: 800;
-  font-size: 0.86rem;
-}
-
-.timeline {
+.experience-stack {
   display: grid;
   gap: 14px;
 }
 
-.timeline div {
+.experience-stack article {
   padding: 26px;
-  border-left: 4px solid var(--teal);
-  background: var(--white);
+  border-left: 4px solid var(--copper);
   box-shadow: var(--shadow);
 }
 
-.timeline strong {
+.experience-stack strong {
   display: block;
-  color: var(--teal);
+  color: var(--coffee);
   font-size: 2rem;
   line-height: 1;
 }
 
-.timeline span {
+.experience-stack span {
   display: block;
   margin-top: 8px;
   color: var(--muted);
+}
+
+.smile-plan-section {
+  background:
+    linear-gradient(135deg, #073f48, #0a6f78),
+    radial-gradient(circle at 88% 10%, rgba(255, 255, 255, 0.18), transparent 32%);
+  color: var(--white);
+}
+
+.smile-plan-section .eyebrow {
+  color: #ffb68c;
+}
+
+.plan-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.plan-card {
+  padding: 30px;
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(12px);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.plan-card p {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.plan-card span {
+  width: auto;
+  min-width: 78px;
+  padding: 0 12px;
+  background: var(--copper);
+}
+
+.finder-section {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 30px;
+  align-items: center;
+}
+
+.finder-section h2 {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  line-height: 1;
+}
+
+.finder-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.finder-chips button {
+  min-height: 48px;
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--coffee);
+  background: var(--white);
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 160ms ease, background 160ms ease, color 160ms ease;
+}
+
+.finder-chips button:hover {
+  transform: translateY(-2px);
+}
+
+.finder-chips button.is-active {
+  color: var(--white);
+  background: var(--coffee);
 }
 
 .testimonials-section {
@@ -443,11 +638,12 @@ select {
 
 .quote-block {
   padding: clamp(26px, 4vw, 46px);
+  transition: transform 180ms ease, box-shadow 180ms ease;
 }
 
 .quote-block p {
   margin: 0;
-  font-size: clamp(1.15rem, 2vw, 1.55rem);
+  font-size: clamp(1.12rem, 2vw, 1.5rem);
   font-weight: 700;
   line-height: 1.45;
 }
@@ -455,7 +651,7 @@ select {
 .quote-block span {
   display: block;
   margin-top: 22px;
-  color: var(--teal);
+  color: var(--coffee);
   font-weight: 800;
 }
 
@@ -465,11 +661,28 @@ select {
   gap: clamp(28px, 6vw, 76px);
   align-items: start;
   color: var(--white);
-  background: var(--deep-teal);
+  background:
+    linear-gradient(135deg, rgba(3, 77, 87, 0.96), rgba(8, 38, 43, 0.94)),
+    url("assets/dental-clinic-equipment-hero.png") center / cover;
 }
 
 .contact-copy p {
   color: rgba(255, 255, 255, 0.76);
+}
+
+.clinic-hours {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 18px;
+  margin-top: 28px;
+  padding: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.clinic-hours span {
+  color: rgba(255, 255, 255, 0.68);
 }
 
 .appointment-form {
@@ -478,8 +691,10 @@ select {
   gap: 16px;
   padding: clamp(20px, 4vw, 34px);
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 28px 80px rgba(2, 26, 29, 0.22);
 }
 
 .appointment-form label {
@@ -491,6 +706,7 @@ select {
 }
 
 .appointment-form label:nth-child(3),
+.appointment-form label:nth-child(4),
 .appointment-form button {
   grid-column: 1 / -1;
 }
@@ -508,9 +724,17 @@ select {
 
 .appointment-form button {
   border: 0;
-  color: var(--white);
-  background: var(--coral);
   cursor: pointer;
+}
+
+.whatsapp-float {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 30;
+  min-height: 48px;
+  padding: 0 18px;
+  box-shadow: 0 16px 38px rgba(42, 31, 21, 0.24);
 }
 
 .site-footer {
@@ -520,7 +744,7 @@ select {
   gap: 16px;
   padding: 26px clamp(20px, 5vw, 72px);
   color: rgba(255, 255, 255, 0.74);
-  background: #062b31;
+  background: #11100e;
 }
 
 .site-footer span:first-child {
@@ -528,7 +752,7 @@ select {
   font-weight: 800;
 }
 
-@media (max-width: 920px) {
+@media (max-width: 960px) {
   .site-header {
     inset: 12px;
   }
@@ -543,8 +767,9 @@ select {
 
   .trust-strip,
   .service-grid,
-  .case-grid,
-  .doctor-section,
+  .experience-section,
+  .plan-grid,
+  .finder-section,
   .testimonials-section,
   .contact-section,
   .section-heading {
@@ -573,12 +798,23 @@ select {
   }
 
   .hero {
-    min-height: 92vh;
+    min-height: 94vh;
     padding-top: 120px;
   }
 
+  .hero-image {
+    object-position: 58% 42%;
+  }
+
   .hero h1 {
-    font-size: clamp(3.5rem, 17vw, 5.2rem);
+    font-size: clamp(3rem, 14vw, 4.75rem);
+  }
+
+  .hero-doctor-card {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    margin-top: 26px;
   }
 
   .hero-actions,
@@ -595,5 +831,14 @@ select {
 
   .appointment-form {
     grid-template-columns: 1fr;
+  }
+
+  .clinic-hours {
+    grid-template-columns: 1fr;
+  }
+
+  .whatsapp-float {
+    left: 20px;
+    right: 20px;
   }
 }

@@ -1,5 +1,6 @@
 const header = document.querySelector("[data-header]");
 const form = document.querySelector(".appointment-form");
+const finderButtons = document.querySelectorAll(".finder-chips button");
 
 const updateHeader = () => {
   header.classList.toggle("is-scrolled", window.scrollY > 24);
@@ -19,4 +20,11 @@ form.addEventListener("submit", (event) => {
     button.disabled = false;
     form.reset();
   }, 1800);
+});
+
+finderButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    finderButtons.forEach((item) => item.classList.remove("is-active"));
+    button.classList.add("is-active");
+  });
 });
